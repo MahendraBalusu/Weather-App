@@ -1,11 +1,56 @@
+:root {
+  --accent: #2563eb; /* primary accent */
+  --accent-2: #60a5fa; /* lighter accent for gradients */
+}
+
 body {
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
-  /* Dark / black theme background */
-  background: #000000;
+  /* Bright, high-contrast light theme */
+  background: linear-gradient(180deg, #f8fbff 0%, #fff8f5 50%, #f7fff9 100%);
   background-attachment: fixed;
-  color: #e6eef8;
-  transition: background 0.5s ease-in-out;
+  color: #111827; /* dark slate for readability */
+  transition: background 0.5s ease-in-out, color 0.3s ease-in-out;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  width: 300px;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
 }
 
 .app-container {
@@ -41,43 +86,49 @@ body {
   width: 100%;
   padding: 14px 18px;
   border-radius: 16px;
-  border: none;
+  border: 1px solid #e5e7eb; /* light gray border for visibility */
   outline: none;
   font-size: 16px;
-  /* subtle colorful inner gradient */
-  background: linear-gradient(90deg, rgba(96,165,250,0.04), rgba(124,58,237,0.03));
-  color: #e6eef8;
-  box-shadow: 0 8px 30px rgba(99,102,241,0.06), inset 0 1px 0 rgba(255,255,255,0.02);
-  border: 1px solid rgba(124,58,237,0.08);
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
 }
 
 .suggestions {
   position: absolute;
   width: 100%;
-  /* colorful dropdown background */
-  background: linear-gradient(180deg, rgba(99,102,241,0.06), rgba(244,114,182,0.04));
+  background: #ffffff;
   border-radius: 12px;
   margin-top: 4px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   z-index: 20;
 }
 
 .suggestions li {
   padding: 10px;
   cursor: pointer;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-  color: #e6eef8;
+  border-bottom: 1px solid #f1f5f9;
+  color: #111827;
 }
 
 .card {
-  /* colorful card gradient while remaining translucent */
-  background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.08));
+  background: #ffffff; /* bright card */
+  border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 20px;
   margin-top: 20px;
-  backdrop-filter: blur(8px) saturate(120%);
-  box-shadow: 0 20px 50px rgba(2,6,23,0.75), inset 0 1px 0 rgba(255,255,255,0.02);
-  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease-in-out;
+}
+
+.card--accent {
+  border-top: 4px solid var(--accent);
+}
+
+.card h2 {
+  color: var(--accent);
+  margin-top: 0.2rem;
 }
 
 .card:hover {
@@ -91,21 +142,23 @@ body {
 }
 
 .day-card {
-  /* each day card gets a gentle vertical gradient */
-  background: linear-gradient(180deg, rgba(56,189,248,0.06), rgba(236,72,153,0.04));
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 14px;
   text-align: center;
-  transition: background 0.3s ease;
+  transition: box-shadow 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
 }
 
 .day-card:hover {
-  background: linear-gradient(180deg, rgba(124,58,237,0.09), rgba(249,115,22,0.06));
+  box-shadow: 0 10px 18px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+  border-color: var(--accent-2);
 }
 
 .footer {
   margin-top: 20px;
   text-align: center;
   font-size: 14px;
-  color: rgba(230, 238, 248, 0.8);
+  color: #475569;
 }

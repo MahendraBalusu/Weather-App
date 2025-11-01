@@ -102,14 +102,27 @@ export default function App() {
   const weatherType = getWeatherType(weather?.current?.weather_code);
 
   const bgMap = {
-    clear: "linear-gradient(to bottom, #fefcea, #f1da36)",
-    cloudy: "linear-gradient(to bottom, #bdc3c7, #2c3e50)",
-    rainy: "linear-gradient(to bottom, #667db6, #0082c8, #0082c8, #667db6)",
-    foggy: "linear-gradient(to bottom, #e0eafc, #cfdef3)",
-    snowy: "linear-gradient(to bottom, #83a4d4, #b6fbff)",
-    stormy: "linear-gradient(to bottom, #373B44, #4286f4)",
-    default: "linear-gradient(to bottom, #e0eafc, #cfdef3)",
+    // Light, bright backgrounds for all weather types
+    clear: "linear-gradient(to bottom, #fffef0, #ffffff)",
+    cloudy: "linear-gradient(to bottom, #f3f4f6, #ffffff)",
+    rainy: "linear-gradient(to bottom, #e0f2fe, #ffffff)",
+    foggy: "linear-gradient(to bottom, #f8fafc, #ffffff)",
+    snowy: "linear-gradient(to bottom, #f0f9ff, #ffffff)",
+    stormy: "linear-gradient(to bottom, #eef2ff, #ffffff)",
+    default: "linear-gradient(to bottom, #f8fafc, #ffffff)",
   };
+
+  // Vibrant accent pairs per weather type for buttons and highlights
+  const accentMap = {
+    clear: ["#f59e0b", "#fbbf24"], // amber
+    cloudy: ["#6366f1", "#8b5cf6"], // indigo → violet
+    rainy: ["#0ea5e9", "#38bdf8"], // sky blues
+    foggy: ["#64748b", "#94a3b8"], // slate
+    snowy: ["#60a5fa", "#93c5fd"], // light blue
+    stormy: ["#4f46e5", "#2563eb"], // indigo → blue
+    default: ["#2563eb", "#60a5fa"],
+  };
+  const [accent1, accent2] = accentMap[weatherType] || accentMap.default;
 
   return (
     <div
@@ -118,41 +131,37 @@ export default function App() {
         minHeight: "100vh",
         background: bgMap[weatherType],
         transition: "background 0.5s ease",
-        color: weatherType === "clear" ? "#333" : "#fff",
+        color: "#111827",
         padding: "2rem",
+        // expose accent colors to CSS
+        "--accent": accent1,
+        "--accent-2": accent2,
       }}
     >
 
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <input
-          type="text"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          style={{
-            padding: "10px",
-            borderRadius: "8px",
-            border: "none",
-            width: "280px",
-          }}
-        />
-        <button
-          onClick={() => fetchWeather(city)}
-          style={{
-            padding: "10px 16px",
-            borderRadius: "8px",
-            border: "none",
-            cursor: "pointer",
-            background: "#333",
-            color: "#fff",
-          }}
-          disabled={loadingWeather}
-        >
-          {loadingWeather ? "Loading..." : "Search"}
-        </button>
-      </div>
+      <div className="app-shell">
+        <h1 style={{ marginTop: 0, marginBottom: "1rem", color: accent1 }}>
+          Weather Dashboard
+        </h1>
+        <div className="search-row">
+          <input
+            className="input"
+            type="text"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="Search city or place"
+          />
+          <button
+            className="btn btn-primary"
+            onClick={() => fetchWeather(city)}
+            disabled={loadingWeather}
+          >
+            {loadingWeather ? "Loading..." : "Search"}
+          </button>
+        </div>
 
       {error && (
-        <p style={{ color: "#ffd2d2", marginTop: "10px" }}>{error}</p>
+        <p style={{ color: "#b91c1c", marginTop: "10px" }}>{error}</p>
       )}
 
       {weather && (
@@ -160,11 +169,13 @@ export default function App() {
           <div
             style={{
               marginTop: "2rem",
-              background: "rgba(255,255,255,0.15)",
+              background: "#ffffff",
               borderRadius: "12px",
               padding: "1.5rem",
-              backdropFilter: "blur(6px)",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 10px 24px rgba(0,0,0,0.08)",
             }}
+            className="card card--accent"
           >
             <h2>Current Conditions</h2>
             <p style={{ fontSize: "2rem", fontWeight: "bold" }}>
@@ -187,14 +198,8 @@ export default function App() {
               {weather.daily.time.map((day, idx) => (
                 <div
                   key={day}
-                  style={{
-                    flex: "1 1 120px",
-                    background: "rgba(255,255,255,0.15)",
-                    borderRadius: "10px",
-                    padding: "1rem",
-                    textAlign: "center",
-                    backdropFilter: "blur(6px)",
-                  }}
+                  style={{ flex: "1 1 120px" }}
+                  className="day-card"
                 >
                   <p style={{ fontWeight: "bold" }}>
                     {new Date(day).toDateString().slice(0, 10)}
@@ -208,6 +213,7 @@ export default function App() {
           </div>
         </>
       )}
+      </div>
     </div>
   );
 }
